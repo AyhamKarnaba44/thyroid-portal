@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { Search, Menu, X, Globe } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { Button } from "@/components/ui/Button";
@@ -15,6 +15,7 @@ const navLinks = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <header className="sticky top-0 z-40 border-b border-outline-variant/60 bg-surface/95 backdrop-blur">
@@ -52,7 +53,7 @@ export function Header() {
             <Globe className="h-3.5 w-3.5" />
             EN
           </button>
-          <Button size="sm" className="hidden sm:inline-flex">
+          <Button size="sm" className="hidden sm:inline-flex" onClick={() => navigate("/diseases")}>
             استكشف الأمراض
           </Button>
           <button

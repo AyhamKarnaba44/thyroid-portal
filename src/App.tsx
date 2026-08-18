@@ -18,13 +18,17 @@ import { NotFoundPage } from "@/pages/NotFoundPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
 
 import { AdminLoginPage } from "@/pages/admin/AdminLoginPage";
-import { AdminDashboardHomePage } from "@/pages/admin/AdminDashboardHomePage";
+const AdminDashboardHomePage = lazy(() =>
+  import("@/pages/admin/AdminDashboardHomePage").then((m) => ({ default: m.AdminDashboardHomePage }))
+);
 import { AdminArticlesPage } from "@/pages/admin/AdminArticlesPage";
 import { AdminDiseasesPage } from "@/pages/admin/AdminDiseasesPage";
 import { AdminSymptomsPage } from "@/pages/admin/AdminSymptomsPage";
 import { AdminCategoriesPage } from "@/pages/admin/AdminCategoriesPage";
 import { AdminAuthorsPage } from "@/pages/admin/AdminAuthorsPage";
+import { lazy, Suspense } from "react";
 import { AdminFAQPage } from "@/pages/admin/AdminFAQPage";
+import { AdminMediaPage } from "@/pages/admin/AdminMediaPage";
 import { AdminUsersPage } from "@/pages/admin/AdminUsersPage";
 import { AdminSettingsPage } from "@/pages/admin/AdminSettingsPage";
 
@@ -76,13 +80,21 @@ function App() {
             {/* Admin */}
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/admin" element={<AdminLayout />}>
-              <Route index element={<AdminDashboardHomePage />} />
+              <Route
+                index
+                element={
+                  <Suspense fallback={<div className="p-6 text-body-md text-on-surface-variant">جاري التحميل...</div>}>
+                    <AdminDashboardHomePage />
+                  </Suspense>
+                }
+              />
               <Route path="articles" element={<AdminArticlesPage />} />
               <Route path="diseases" element={<AdminDiseasesPage />} />
               <Route path="symptoms" element={<AdminSymptomsPage />} />
               <Route path="categories" element={<AdminCategoriesPage />} />
               <Route path="authors" element={<AdminAuthorsPage />} />
               <Route path="faq" element={<AdminFAQPage />} />
+              <Route path="media" element={<AdminMediaPage />} />
               <Route path="users" element={<AdminUsersPage />} />
               <Route path="settings" element={<AdminSettingsPage />} />
             </Route>

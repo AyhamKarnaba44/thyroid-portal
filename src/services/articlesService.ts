@@ -31,6 +31,11 @@ export const articlesService = {
     return { items: paged, total, page, pageSize };
   },
 
+  async getFeatured(): Promise<Article | null> {
+    await delay(150);
+    return db.find((a) => a.featured && a.status === "published") ?? null;
+  },
+
   async getById(id: ID): Promise<Article | null> {
     await delay();
     return db.find((a) => a.id === id) ?? null;

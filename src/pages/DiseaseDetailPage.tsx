@@ -6,6 +6,7 @@ import { symptomsService } from "@/services/symptomsService";
 import { resolveIcon } from "@/lib/iconMap";
 import { LoadingSkeleton, ErrorState, EmptyState } from "@/components/ui/States";
 import { MedicalDisclaimer } from "@/components/common/MedicalDisclaimer";
+import { diseaseImages } from "@/assets/images/diseases";
 
 export function DiseaseDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -36,6 +37,12 @@ export function DiseaseDetailPage() {
             })()}
             <h1 className="text-headline-xl font-bold text-on-surface">{disease.name}</h1>
           </div>
+
+          {diseaseImages[disease.slug] && (
+            <div className="mb-6 h-56 overflow-hidden rounded-xl sm:h-72">
+              <img src={diseaseImages[disease.slug]} alt={disease.name} className="h-full w-full object-cover" />
+            </div>
+          )}
 
           <p className="text-body-lg leading-relaxed text-on-surface-variant">{disease.description}</p>
 

@@ -6,6 +6,7 @@ export const mockDiseases: Disease[] = [
   {
     id: "dis-1",
     name: "مرض هاشيموتو",
+    nameEn: "Hashimoto's disease",
     slug: "hashimoto",
     summary: "اضطراب مناعي ذاتي يهاجم فيه الجهاز المناعي الغدة الدرقية، وهو السبب الأكثر شيوعاً لقصور الغدة الدرقية.",
     description:
@@ -19,6 +20,7 @@ export const mockDiseases: Disease[] = [
   {
     id: "dis-2",
     name: "فرط نشاط الغدة الدرقية",
+    nameEn: "Hyperthyroidism",
     slug: "hyperthyroidism",
     summary: "إنتاج مفرط لهرمونات الغدة الدرقية، مما يسرع عملية الأيض ويسبب فقدان الوزن غير المبرر وسرعة ضربات القلب.",
     description:
@@ -32,6 +34,7 @@ export const mockDiseases: Disease[] = [
   {
     id: "dis-3",
     name: "قصور الغدة الدرقية",
+    nameEn: "Hypothyroidism",
     slug: "hypothyroidism",
     summary: "حالة لا تنتج فيها الغدة الدرقية ما يكفي من الهرمونات، مما يؤدي إلى تباطؤ وظائف الجسم والشعور بالإرهاق وزيادة الوزن.",
     description:
@@ -45,6 +48,7 @@ export const mockDiseases: Disease[] = [
   {
     id: "dis-4",
     name: "مرض جريفز",
+    nameEn: "Graves' disease",
     slug: "graves",
     summary: "اضطراب مناعي يسبب فرط نشاط الغدة الدرقية، وغالباً ما يترافق مع بروز العينين (جحوظ).",
     description:
@@ -58,6 +62,7 @@ export const mockDiseases: Disease[] = [
   {
     id: "dis-5",
     name: "عقيدات الغدة الدرقية",
+    nameEn: "Thyroid Nodules",
     slug: "nodules",
     summary: "كتل صلبة أو مليئة بالسوائل تتشكل داخل الغدة الدرقية، معظمها حميد ولكن بعضها قد يتطلب تدخلاً طبياً.",
     description:
@@ -71,6 +76,7 @@ export const mockDiseases: Disease[] = [
   {
     id: "dis-6",
     name: "تضخم الغدة الدرقية (الدراق)",
+    nameEn: "Goiter",
     slug: "goiter",
     summary: "تضخم غير طبيعي في حجم الغدة الدرقية، قد يكون مصحوباً بتغيرات في وظيفة الغدة أو يكون مجرد تضخم حميد.",
     description:

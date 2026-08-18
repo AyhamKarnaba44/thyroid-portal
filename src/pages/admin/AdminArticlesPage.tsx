@@ -14,6 +14,9 @@ import { ArticleStatusChip } from "@/components/ui/StatusChip";
 import { LoadingSkeleton, EmptyState, ErrorState } from "@/components/ui/States";
 import { ArticleFormModal } from "@/components/admin/ArticleFormModal";
 import { formatArabicDate, formatNumber } from "@/lib/formatDate";
+import { ArticleCoverArt } from "@/components/common/ArticleCoverArt";
+import { CoverImage } from "@/components/common/CoverImage";
+import { articleImages } from "@/assets/images/articles";
 import type { Article, ArticleStatus } from "@/types";
 
 const PAGE_SIZE = 8;
@@ -213,7 +216,18 @@ export function AdminArticlesPage() {
                         className="h-4 w-4 rounded border-outline-variant accent-primary"
                       />
                     </td>
-                    <td className="px-2 py-3 text-body-md font-medium text-on-surface">{article.title}</td>
+                    <td className="px-2 py-3 text-body-md font-medium text-on-surface">
+                      <div className="flex items-center gap-3">
+                        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-md">
+                          <CoverImage
+                            src={articleImages[article.slug]}
+                            alt={article.title}
+                            fallback={<ArticleCoverArt seed={i} />}
+                          />
+                        </span>
+                        {article.title}
+                      </div>
+                    </td>
                     <td className="px-2 py-3 text-body-md text-on-surface-variant">{categoryName(article.categoryId)}</td>
                     <td className="px-2 py-3 text-body-md text-on-surface-variant">{authorName(article.authorId)}</td>
                     <td className="px-2 py-3">

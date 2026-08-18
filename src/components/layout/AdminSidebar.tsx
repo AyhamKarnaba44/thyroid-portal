@@ -7,6 +7,7 @@ import {
   Tags,
   UserSquare2,
   HelpCircle,
+  Headphones,
   Users,
   Settings,
   X,
@@ -21,6 +22,7 @@ const navItems = [
   { to: "/admin/categories", label: "التصنيفات", icon: Tags },
   { to: "/admin/authors", label: "الكتاب والأطباء", icon: UserSquare2 },
   { to: "/admin/faq", label: "الأسئلة الشائعة", icon: HelpCircle },
+  { to: "/admin/media", label: "الوسائط", icon: Headphones },
   { to: "/admin/users", label: "المستخدمون", icon: Users },
   { to: "/admin/settings", label: "الإعدادات", icon: Settings },
 ];

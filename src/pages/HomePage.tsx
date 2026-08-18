@@ -6,6 +6,7 @@ import { DiseaseCard } from "@/components/common/DiseaseCard";
 import { CardGridSkeleton, ErrorState } from "@/components/ui/States";
 import { useAsync } from "@/hooks/useAsync";
 import { diseasesService } from "@/services/diseasesService";
+import logoFull from "@/assets/logo-full.png";
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -66,14 +67,8 @@ export function HomePage() {
           </div>
 
           <div className="order-1 flex justify-center lg:order-2">
-            <div className="flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-gradient-to-br from-surface-container-high to-secondary-container/40">
-              <svg viewBox="0 0 200 200" className="h-40 w-40 text-primary" fill="none" aria-hidden>
-                <path
-                  d="M100 20c-16 18-38 25-56 18C34 60 38 92 60 110c-8 19-3 39 12 50 8-12 18-17 28-17s20 5 28 17c15-11 20-31 12-50 22-18 26-50 16-72-18 7-38 0-56-18Z"
-                  fill="currentColor"
-                  opacity="0.9"
-                />
-              </svg>
+            <div className="flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-gradient-to-br from-surface-container-high to-secondary-container/40 p-10">
+              <img src={logoFull} alt="Thyroid Wellness" className="w-full max-w-[280px] object-contain" />
             </div>
           </div>
         </div>

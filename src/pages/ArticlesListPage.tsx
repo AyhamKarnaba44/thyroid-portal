@@ -1,37 +1,49 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Search, Calendar, Eye } from "lucide-react";
+import { Search } from "lucide-react";
 import { useAsync } from "@/hooks/useAsync";
 import { articlesService } from "@/services/articlesService";
 import { authorsService } from "@/services/authorsService";
-import { formatArabicDate } from "@/lib/formatDate";
+import { categoriesService } from "@/services/categoriesService";
 import { CardGridSkeleton, EmptyState, ErrorState } from "@/components/ui/States";
 import { Pagination } from "@/components/ui/Pagination";
-import { Card } from "@/components/ui/Card";
+import { ArticleCard } from "@/components/common/ArticleCard";
+import { FeaturedArticleCard } from "@/components/common/FeaturedArticleCard";
+import { NewsletterCard } from "@/components/common/NewsletterCard";
 
 const PAGE_SIZE = 6;
 
 export function ArticlesListPage() {
   const [search, setSearch] = useState("");
+  const [categoryId, setCategoryId] = useState<string>("all");
   const [page, setPage] = useState(1);
+
   const { data: authors } = useAsync(() => authorsService.list(), []);
+  const { data: categories } = useAsync(() => categoriesService.list(), []);
+  const { data: featured } = useAsync(() => articlesService.getFeatured(), []);
   const { data, isLoading, error, reload } = useAsync(
-    () => articlesService.list({ search, status: "published", page, pageSize: PAGE_SIZE }),
-    [search, page]
+    () => articlesService.list({ search, status: "published", categoryId, page, pageSize: PAGE_SIZE }),
+    [search, categoryId, page]
   );
 
-  const authorName = (id: string) => authors?.find((a) => a.id === id)?.name ?? "";
+  const authorById = (id: string) => authors?.find((a) => a.id === id);
+  const categoryById = (id: string) => categories?.find((c) => c.id === id);
+
+  // Exclude the featured article from the regular grid when no filters are active
+  // (it's already shown prominently at the top), matching the Stitch layout.
+  const gridItems = data?.items.filter((a) => !(a.id === featured?.id && !search && categoryId === "all")) ?? [];
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-10 md:px-8">
-      <div className="mb-8">
-        <h1 className="text-headline-lg font-bold text-on-surface">المقالات الطبية</h1>
-        <p className="mt-2 text-body-md text-on-surface-variant">
-          مقالات موثوقة يكتبها أطباء ومختصون حول صحة الغدة الدرقية والتغذية ونمط الحياة.
+      <div className="mb-8 text-center">
+        <span className="text-label-sm font-medium text-on-surface-variant">تأليف مستمر</span>
+        <h1 className="mt-1 text-headline-lg font-bold text-on-surface">المقالات الطبية</h1>
+        <p className="mx-auto mt-2 max-w-xl text-body-md text-on-surface-variant">
+          اكتشف أحدث المعلومات والنصائح الصحية الموثوقة حول أمراض الغدة الدرقية، مكتوبة ومراجعة من قبل نخبة من
+          الأطباء المختصين.
         </p>
       </div>
 
-      <div className="relative mb-8 max-w-md">
+      <div className="relative mx-auto mb-8 max-w-xl">
         <Search className="pointer-events-none absolute inset-y-0 end-4 my-auto h-4 w-4 text-outline" />
         <input
           value={search}
@@ -45,34 +57,61 @@ export function ArticlesListPage() {
         />
       </div>
 
+      <div className="mb-10 flex flex-wrap justify-center gap-2">
+        <button
+          onClick={() => {
+            setCategoryId("all");
+            setPage(1);
+          }}
+          className={`rounded-full px-4 py-2 text-label-md font-medium transition-colors ${
+            categoryId === "all"
+              ? "bg-primary text-on-primary"
+              : "border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low"
+          }`}
+        >
+          الكل
+        </button>
+        {categories?.map((cat) => (
+          <button
+            key={cat.id}
+            onClick={() => {
+              setCategoryId(cat.id);
+              setPage(1);
+            }}
+            className={`rounded-full px-4 py-2 text-label-md font-medium transition-colors ${
+              categoryId === cat.id
+                ? "bg-primary text-on-primary"
+                : "border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low"
+            }`}
+          >
+            {cat.name}
+          </button>
+        ))}
+      </div>
+
+      {featured && !search && categoryId === "all" && page === 1 && (
+        <FeaturedArticleCard article={featured} author={authorById(featured.authorId)} category={categoryById(featured.categoryId)} />
+      )}
+
       {isLoading && <CardGridSkeleton />}
       {error && <ErrorState onRetry={reload} />}
-      {data && data.items.length === 0 && <EmptyState title="لا توجد مقالات منشورة بعد" description="عد لاحقاً لمزيد من المحتوى الطبي." />}
+      {data && gridItems.length === 0 && (
+        <EmptyState title="لا توجد مقالات مطابقة" description="جرّب تعديل كلمة البحث أو اختيار تصنيف مختلف." />
+      )}
 
-      {data && data.items.length > 0 && (
+      {data && gridItems.length > 0 && (
         <>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.items.map((article) => (
-              <Link key={article.id} to={`/articles/${article.slug}`}>
-                <Card hover className="flex h-full flex-col">
-                  <h3 className="text-headline-md font-semibold text-on-surface">{article.title}</h3>
-                  <p className="mt-2 flex-1 text-body-md text-on-surface-variant">{article.excerpt}</p>
-                  <div className="mt-4 flex items-center justify-between text-label-sm text-on-surface-variant">
-                    <span>{authorName(article.authorId)}</span>
-                    <span className="flex items-center gap-3">
-                      <span className="flex items-center gap-1">
-                        <Eye className="h-3.5 w-3.5" />
-                        {article.views}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" />
-                        {article.publishedAt && formatArabicDate(article.publishedAt)}
-                      </span>
-                    </span>
-                  </div>
-                </Card>
-              </Link>
+            {gridItems.map((article, i) => (
+              <ArticleCard
+                key={article.id}
+                article={article}
+                author={authorById(article.authorId)}
+                category={categoryById(article.categoryId)}
+                seed={i}
+              />
             ))}
+            {page === 1 && <NewsletterCard />}
           </div>
           <div className="mt-8">
             <Pagination page={page} pageSize={PAGE_SIZE} total={data.total} onPageChange={setPage} />

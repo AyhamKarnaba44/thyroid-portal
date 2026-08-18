@@ -34,6 +34,8 @@ export interface Article {
   authorId: ID;
   status: ArticleStatus;
   views: number;
+  featured?: boolean;
+  readTimeMinutes?: number;
   publishedAt?: string; // ISO date string, undefined if not published
   createdAt: string;
   updatedAt: string;
@@ -49,6 +51,7 @@ export type DiseaseCategory =
 export interface Disease {
   id: ID;
   name: string;
+  nameEn?: string;
   slug: string;
   summary: string;
   description: string;
